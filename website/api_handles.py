@@ -3670,11 +3670,13 @@ def _build_monthly_summary(report_data):
                 "driver": row["driver"],
                 "total_km": 0.0,
                 "actual_fuel_used_l": 0.0,
+                "fuel_purchase_amount": 0.0,
                 "standard_kml": row["standard_kml"],
             }
             order.append(key)
         groups[key]["total_km"] += to_float(row["total_km"])
         groups[key]["actual_fuel_used_l"] += to_float(row["actual_fuel_used_l"])
+        groups[key]["fuel_purchase_amount"] += to_float(row["fuel_purchase_amount"])
 
     summary_data = []
     for key in order:
@@ -3682,6 +3684,8 @@ def _build_monthly_summary(report_data):
         standard_kml = g["standard_kml"]
         total_km = g["total_km"]
         actual_fuel_used_l = g["actual_fuel_used_l"]
+        
+        total_fuel_purchase_amount = g['fuel_purchase_amount']
 
         expected_fuel_used_l = (total_km / standard_kml) if standard_kml else 0.0
         excess_savings_l = actual_fuel_used_l - expected_fuel_used_l
@@ -3702,7 +3706,8 @@ def _build_monthly_summary(report_data):
             "expected_fuel_used_l": round(expected_fuel_used_l, 2),
             "excess_savings_l": round(excess_savings_l, 2),
             "avg_actual_kml": round(avg_actual_kml, 2),
-            "assessment": assessment
+            "assessment": assessment,
+            "total_fuel_purchase_amount": total_fuel_purchase_amount
         })
 
     return summary_data
@@ -3902,12 +3907,12 @@ def get_fuel_monitoring_report_file():
         ws2 = wb.create_sheet("Monthly Summary")
         summary_headers = [
             "Plate No.", "Driver", "Total KM", "Actual Fuel Used (L)",
-            "Expected Fuel Used (L)", "Excess/(Savings) L", "Avg. Actual Km/L",
+            "Expected Fuel Used (L)", "Excess/(Savings) L", "Avg. Actual Km/L", "Total Ammount ₱",
             "Assessment"
         ]
         summary_keys = [
             "plate_no", "driver", "total_km", "actual_fuel_used_l",
-            "expected_fuel_used_l", "excess_savings_l", "avg_actual_kml",
+            "expected_fuel_used_l", "excess_savings_l", "avg_actual_kml", "total_fuel_purchase_amount",
             "assessment"
         ]
         _write_sheet(ws2, summary_headers, summary_data, summary_keys)

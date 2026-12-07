@@ -698,6 +698,8 @@ try {
   showToast("Loading Data...");
 }
 
+
+
 function applyChartTheme() {
   return;
   const isDark = current_theme === "dark";
@@ -709,7 +711,7 @@ function applyChartTheme() {
   const tooltipBg = isDark ? "#1e1e1e" : "#f9f9f9";
   const fontFamily = "Poppins, sans-serif";
 
-  // 🩵 Ensure safe defaults
+  // Ensure safe defaults
   Chart.defaults ??= {};
   Chart.defaults.font ??= {};
   Chart.defaults.scales ??= {};

@@ -56,7 +56,7 @@ function renderNotifications(data){
 	
 	all_notifications.length = 0;
 	
-	_("notification_center").innerHTML = " No more Notifications ... ";
+	_("notification_center").innerHTML = "<span class='primary_color center'> No more Notifications ... </span>";
 	
 	if(notifications.length >= 1){
 		_("notification_center").innerHTML = "";
