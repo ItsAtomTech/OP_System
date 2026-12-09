@@ -365,6 +365,8 @@ function calculateEstFuelConsumed(elm){
 function calculateTheoEnd(){
 	
 	let calculatedValue;
+	let famnt = _("no_of_ltrs").value = _("no_of_ltrs").value.trim();
+	
 	
 	let a = parseFloat(_("actual_fuel_beg_l").value);
 	let b = (_("last_fuel_issuedltrs").value).length ?  parseFloat(_("last_fuel_issuedltrs").value): 0  ;
