@@ -16,3 +16,4 @@ flask-sock
 watchdog
 simple-websocket
 openpyxl
+gunicorn
