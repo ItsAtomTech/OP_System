@@ -526,6 +526,12 @@
   margin-top: 2px;
 }
 
+.hidden_none{
+		display:none;
+	
+}
+
+
 @media print {
   .po-items-table,
   .po-signatures,
