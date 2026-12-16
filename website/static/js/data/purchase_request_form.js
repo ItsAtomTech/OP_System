@@ -175,7 +175,7 @@ let formStructure = {
             "value": "",
             "config": {
                 "config": {
-                    "min": "2",
+                    "min": "1",
                     "max": "3",
                     "custom_row": true,
                     "row_count": "2"

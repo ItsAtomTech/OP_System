@@ -42,7 +42,7 @@ async function getInformationData(data){
 	await qBuilder.sendPromise(generateDataOnDoc, '/get_purchase_request_by_id', params);
 	
 	await sleep(1000);
-	print();
+	// print();
 }
 
 
@@ -142,8 +142,10 @@ function generateApprovefBy(data){
 	for(each of data){
 		
 		_("approved_"+ counter) ? _("approved_"+ counter).innerText = each[1]: false;
-		_("position_"+ counter) ? _("position_"+ counter).innerText = each[0]: false;
+		_("approved_"+ counter) ? _("approved_"+ counter).classList.remove("hidden_none"): false;
 		
+		_("position_"+ counter) ? _("position_"+ counter).innerText = each[0]: false;
+		_("position_"+ counter) ? _("position_"+ counter).classList.remove("hidden_none"): false;
 		
 		counter++;
 	}
