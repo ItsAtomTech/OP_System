@@ -42,7 +42,7 @@ async function getInformationData(data){
 	await qBuilder.sendPromise(generateDataOnDoc, '/get_purchase_request_by_id', params);
 	
 	await sleep(1000);
-	print();
+	// print();
 }
 
 
